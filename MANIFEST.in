@@ -1,0 +1,3 @@
+include agenticanalysis/configs/*.yaml
+include agenticanalysis/configs/samples/*.yaml
+include agenticanalysis/data/*

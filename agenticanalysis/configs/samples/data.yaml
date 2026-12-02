@@ -1,0 +1,9 @@
+# 2024 NANOAOD v15 Tau primary dataset
+nanoaod_v15:
+  path: root://cmseos.fnal.gov//store/group/lpcml/rchudasa/agenticAnalysis/data/
+  samples:
+    Tau_data:
+      files:
+      - 0024ed95-d204-4a93-8afd-c02f709a0fe1.root
+      is_data: true
+      year: "2024"

@@ -1,0 +1,44 @@
+{
+  "framework_version": 1,
+  "package": "agenticanalysis",
+  "title": "H to aa to 4 tau",
+  "experiment": "CMS",
+  "tree": "Events",
+  "objects": {
+    "pvs": "PV",
+    "muons": "Muon",
+    "electrons": "Electron",
+    "photons": "Photon",
+    "jets": "Jet",
+    "met": "PuppiMET",
+    "hlt": "HLT",
+    "flags": "Flag",
+    "gens": "GenPart",
+    "taus": "Tau"
+  },
+  "samples": [
+    {
+      "name": "HToAA4Tau_mass3p7",
+      "is_data": false
+    },
+    {
+      "name": "HToAA4Tau_mass5",
+      "is_data": false
+    },
+    {
+      "name": "HToAA4Tau_mass8",
+      "is_data": false
+    },
+    {
+      "name": "Tau_data",
+      "is_data": true
+    }
+  ],
+  "triggers": [
+    "HLT_DoubleMediumDeepTauPFTauHPS35_L2NN_eta2p1",
+    "HLT_DoubleMediumDeepTauPFTauHPS30_L2NN_eta2p1_OneProng_M5to80",
+    "HLT_DoubleMediumDeepTauPFTauHPS30_L2NN_eta2p1_PFJet60",
+    "HLT_DoubleMediumDeepTauPFTauHPS30_L2NN_eta2p1_PFJet75"
+  ],
+  "components": {}
+}

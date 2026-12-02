@@ -1,0 +1,16 @@
+# 3 simulation sample(s) found below root://cmseos.fnal.gov//store/group/lpcml/rchudasa/agenticAnalysis/signal/
+nanoaod_v15:
+  path: root://cmseos.fnal.gov//store/group/lpcml/rchudasa/agenticAnalysis/signal/
+  samples:
+    HToAA4Tau_mass3p7:
+      files:
+      - NanoAODv15_11.root
+      path: mass3p7/
+    HToAA4Tau_mass5:
+      files:
+      - NanoAODv15_1.root
+      path: mass5/
+    HToAA4Tau_mass8:
+      files:
+      - NanoAODv15_11.root
+      path: mass8/

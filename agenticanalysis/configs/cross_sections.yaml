@@ -1,0 +1,6 @@
+# Cross sections in pb, by sample name. A simulated sample that is not listed here
+# is left unscaled, and the processor says so in its warnings.
+
+# "HToAA4Tau_mass3p7": 1.0   # pb: fill in
+# "HToAA4Tau_mass5": 1.0   # pb: fill in
+# "HToAA4Tau_mass8": 1.0   # pb: fill in
