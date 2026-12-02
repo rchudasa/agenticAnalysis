@@ -15,6 +15,9 @@ import numpy as np
 # "LHCb", "ALICE", ...).
 EXPERIMENT = "CMS"
 
+# Centre-of-mass energy in TeV written in the label (mplhep's own default is 13).
+COM_ENERGY = 13.6
+
 
 def set_plot_style(style=None, dpi=50):
     """Use the experiment's mplhep style."""
@@ -33,8 +36,10 @@ def add_label(data=False, **kwargs):
 
     data: what is plotted includes real data. The label of a plot of simulation alone
         says "Simulation", which is mplhep's default and this function's.
-    Other keyword arguments go to mplhep's label function (``lumi``, ``year``, ...).
+    Other keyword arguments go to mplhep's label function (``lumi``, ``year``, ...);
+    ``com`` defaults to COM_ENERGY.
     """
+    kwargs.setdefault("com", COM_ENERGY)
     module = getattr(hep, EXPERIMENT.lower(), None)
     if module is not None and hasattr(module, "label"):
         return module.label(data=data, **kwargs)
