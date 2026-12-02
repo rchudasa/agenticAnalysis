@@ -35,6 +35,25 @@ def at_least(name, n):
     return lambda objs: ak.num(objs[name], axis=1) >= n
 
 
+def ditau_mass(objs):
+    """Invariant mass of the two leading taus (needs ">=2 taus" before it)."""
+    return objs["taus"][:, :2].sum().mass
+
+
+def any_hlt(*paths):
+    """OR of the HLT paths (without "HLT_") that the file has; fails if it has none."""
+    def cut(objs):
+        hlt = objs["hlt"]
+        present = [path for path in paths if path in hlt.fields]
+        if not present:
+            raise KeyError(f"none of the HLT paths {paths} is in this file")
+        fired = hlt[present[0]]
+        for path in present[1:]:
+            fired = fired | hlt[path]
+        return fired
+    return cut
+
+
 obj_cut_defs = {
     "muons": {
         "pT > 5 GeV": pt_above(5),
@@ -84,6 +103,7 @@ obj_cut_defs = {
         "pT > 20 GeV": pt_above(20),
         "pT > 30 GeV": pt_above(30),
         "|eta| < 2.3": abs_eta_below(2.3),
+        "|eta| < 2.4": abs_eta_below(2.4),
     },
 }
 
@@ -100,10 +120,14 @@ evt_cut_defs = {
     "MET filters": lambda objs: objs["flags"].METFilters,
     ">=1 taus": at_least("taus", 1),
     ">=2 taus": at_least("taus", 2),
-    "pass triggers": lambda objs: (
-        objs["hlt"].DoubleMediumDeepTauPFTauHPS35_L2NN_eta2p1
-        | objs["hlt"].DoubleMediumDeepTauPFTauHPS30_L2NN_eta2p1_OneProng_M5to80
-        | objs["hlt"].DoubleMediumDeepTauPFTauHPS30_L2NN_eta2p1_PFJet60
-        | objs["hlt"].DoubleMediumDeepTauPFTauHPS30_L2NN_eta2p1_PFJet75
+    "50 < m(tautau) < 100 GeV": lambda objs: (ditau_mass(objs) > 50) & (ditau_mass(objs) < 100),
+    "m(tautau) outside 50-100 GeV": lambda objs: (ditau_mass(objs) <= 50) | (ditau_mass(objs) >= 100),
+    # double-tau triggers, ORed; a path a file does not carry counts as not fired
+    # (HPS30_..._OneProng_M5to80 is absent from part of the 2024 data)
+    "pass triggers": any_hlt(
+        "DoubleMediumDeepTauPFTauHPS35_L2NN_eta2p1",
+        "DoubleMediumDeepTauPFTauHPS30_L2NN_eta2p1_OneProng_M5to80",
+        "DoubleMediumDeepTauPFTauHPS30_L2NN_eta2p1_PFJet60",
+        "DoubleMediumDeepTauPFTauHPS30_L2NN_eta2p1_PFJet75",
     ),
 }

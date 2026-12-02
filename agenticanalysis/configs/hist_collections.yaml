@@ -40,7 +40,9 @@ gen_base: &gen_base
 tau_base: &tau_base
   - "tau_n"
   - "tau_pt"
+  - "tau_eta"
   - "tau_eta_phi"
+  - "tau_tau_invmass"
 
 # everything above
 base:

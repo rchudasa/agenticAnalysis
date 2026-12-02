@@ -119,7 +119,16 @@ hist_defs = {
     "gen_eta_phi": obj_eta_phi("gens"),
     "tau_n": obj_attr("taus", "n"),
     "tau_pt": obj_attr("taus", "pt"),
+    "tau_eta": obj_attr("taus", "eta"),
     "tau_eta_phi": obj_eta_phi("taus"),
+    "tau_tau_invmass": h.Histogram(
+        [
+            h.Axis(hist.axis.Regular(100, 0, 200, name="tau_tau_invmass",
+                                     label="Invariant mass of the two leading taus (GeV)"),
+                   lambda objs, mask: objs["taus"][mask, :2].sum().mass),
+        ],
+        evt_mask=lambda objs: ak.num(objs["taus"], axis=1) > 1,
+    ),
     "muon_muon_invmass": h.Histogram(
         [
             h.Axis(hist.axis.Regular(*default_binnings["mass"], name="muon_muon_invmass",

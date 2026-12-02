@@ -18,15 +18,15 @@
   },
   "samples": [
     {
-      "name": "HToAA4Tau_mass3p7",
+      "name": "HToAA4Tau_M3p7",
       "is_data": false
     },
     {
-      "name": "HToAA4Tau_mass5",
+      "name": "HToAA4Tau_M5",
       "is_data": false
     },
     {
-      "name": "HToAA4Tau_mass8",
+      "name": "HToAA4Tau_M8",
       "is_data": false
     },
     {

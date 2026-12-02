@@ -30,13 +30,14 @@ _object_cuts: &object_cuts
     - "pT > 30 GeV"
     - "|eta| < 2.4"
   taus: &taus_base
-    - "pT > 20 GeV"
-    - "|eta| < 2.3"
+    - "pT > 30 GeV"
+    - "|eta| < 2.4"
 
 # Event cuts shared by the selections below
 _event_cuts: &event_cuts
   - "pass triggers"
   - "PV filter"
+  - ">=2 taus"
 
 # Every event and every object: the reference point for efficiencies
 all:
@@ -56,3 +57,19 @@ baseline_2muons:
   evt_cuts:
     - *event_cuts
     - ">=2 muons"
+
+# Signal region: the baseline, outside the control-region ditau mass window
+baseline_SR:
+  obj_cuts:
+    <<: *object_cuts
+  evt_cuts:
+    - *event_cuts
+    - "m(tautau) outside 50-100 GeV"
+
+# Control region: the baseline, ditau mass (two leading taus) between 50 and 100 GeV
+baseline_CR:
+  obj_cuts:
+    <<: *object_cuts
+  evt_cuts:
+    - *event_cuts
+    - "50 < m(tautau) < 100 GeV"

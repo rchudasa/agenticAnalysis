@@ -36,7 +36,7 @@ Then check it:
 
 ```bash
 python -m agenticanalysis.tools.check                 # are the configs and definitions consistent?
-python -m agenticanalysis.tools.check --sample HToAA4Tau_mass3p7   # ... and does it run on a configured sample?
+python -m agenticanalysis.tools.check --sample HToAA4Tau_M3p7   # ... and does it run on a configured sample?
 ```
 
 Install it editable (`-e`): the package finds its configs relative to its own location,
@@ -56,7 +56,7 @@ jupyter nbconvert --to html --execute agenticanalysis/studies/obj_basics/basic_h
 processor from a shell:
 
 ```bash
-python -m agenticanalysis.scripts.run_analysis --samples HToAA4Tau_mass3p7 --channels baseline --hists base -o output.coffea
+python -m agenticanalysis.scripts.run_analysis --samples HToAA4Tau_M3p7 --channels baseline --hists base -o output.coffea
 ```
 
 ## Code structure
@@ -83,14 +83,14 @@ from agenticanalysis.tools import utilities
 from agenticanalysis.tools.processor import AnalysisProcessor
 from agenticanalysis.tools.schema import AnalysisSchema
 
-fileset = utilities.make_fileset(["HToAA4Tau_mass3p7"], max_files=1)
+fileset = utilities.make_fileset(["HToAA4Tau_M3p7"], max_files=1)
 runner = processor.Runner(executor=processor.IterativeExecutor(), schema=AnalysisSchema,
                           chunksize=100_000, metadata_cache={})
 p = AnalysisProcessor(["baseline"], ["base"])
 out = runner(fileset, processor_instance=p, treename=TREE_NAME)
 
-out["HToAA4Tau_mass3p7"]["cutflow"]["baseline"].print_table()
-out["HToAA4Tau_mass3p7"]["hists"]["pv_n"][{"channel": "baseline"}]
+out["HToAA4Tau_M3p7"]["cutflow"]["baseline"].print_table()
+out["HToAA4Tau_M3p7"]["hists"]["pv_n"][{"channel": "baseline"}]
 ```
 
 Always give the Runner `metadata_cache={}`. Left to itself, coffea remembers for the
